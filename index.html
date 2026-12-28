@@ -278,6 +278,7 @@
     filter: drop-shadow(0 4px 10px rgba(43,42,37,0.28));
     transition: transform 0.15s ease;
   }
+  #globe.recuadro{ height:88px; border-radius:0; }
   #globe.hidden{ display:none; }
   #globe:hover{ transform: scale(1.04); }
   #globe:active{ transform: scale(0.98); }
@@ -300,6 +301,7 @@
   .globe-toast.err{ background:#b3492f; }
   @media (max-width: 480px){
     #globe{ top:auto; bottom:44px; width:96px; height:96px; }
+    #globe.recuadro{ height:64px; }
     .globe-toast{ bottom:auto; top:-22px; }
   }
 
@@ -327,7 +329,7 @@
 
 <div class="panel" id="panel">
   <div class="panel-header" id="panel-toggle">
-    <div class="brand" title="Desarrollado por Boris Diaduch - v0.1.5">
+    <div class="brand" title="Desarrollado por Boris Diaduch - v0.1.6">
       <svg class="logo" viewBox="0 0 567.1 88.2" xmlns="http://www.w3.org/2000/svg">
         <path d="M40.6,40.5c0,5-1.8,7.2-6.7,7.2h-2v-14.5h2c4.8,0,6.7,2.3,6.7,7.3M71.7,87v-14.5h-.9c-.9,0-2.1-.7-2.5-2.5l-.6-3c-1.8-9-5.3-12-12.1-13.5v-.4c9.1-2.7,12.3-8.2,12.3-15.9,0-13.5-8.6-20.2-30.7-20.2H0v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7H0v14.5h37.7v-14.5h-5v-10.3h3.1c3.4,0,5,1.6,5.4,5.8l1.8,19h28.7ZM85.5,14.6h14.7l10.3-8.6V0h-22.9l-2.1,14.6ZM75,87h38.6v-14.5h-2.8c-1,0-2.7-1.7-2.7-2.7v-35.1c0-1,1.7-2.7,2.7-2.7h2.8v-15h-38.6v15h2.8c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.8v14.5ZM161.9,52.5c0,12.5-3.4,18.6-8.9,18.6s-8.9-6.1-8.9-18.6,3.4-18,8.9-18,8.9,5.5,8.9,18M190.2,52c0-23.2-16.4-36.2-37.2-36.2s-37.2,13-37.2,36.2,15.6,36.2,37.2,36.2,37.2-13,37.2-36.2M206,87h30.2v-14.5h-5.5v-20.3h.3l19.2,34.8h24.1v-52.3c0-1,1.7-2.7,2.7-2.7h2v-15h-29.5v15h5.2v16.3h-.3l-17.2-31.3h-31.2v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5ZM282.3,87h62.5v-25.4h-16.5l-2.1,9.7h-11.2v-12h15.1v-16.1h-15.1v-10h11l2.3,7.9h15.7v-24.1h-61.7v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5ZM382.6,88.2c5.9,0,12.7-1.3,15.5-3.1,1.8,0,2.7,1.9,2.7,1.9h13.5v-19.9c0-1,1.7-2.7,2.7-2.7h1.1v-14.5h-33.5v14.1h3.8v7.1c-.7.2-1.5.3-2.4.3-7.6,0-9.4-7.3-9.4-19.8s4.6-17.8,12.3-17.8,2.4.1,3.2.2l2.7,8.5h17.4v-25.5h-18.2c-3.4-.7-7-1.2-10.8-1.2-21,0-35.3,12.9-35.3,37.1s12.4,35.3,34.7,35.3M461,40.5c0,5-1.8,7.2-6.7,7.2h-2v-14.5h2c4.8,0,6.7,2.3,6.7,7.3M492.1,87v-14.5h-.9c-.9,0-2.1-.7-2.5-2.5l-.6-3c-1.8-9-5.3-12-12.1-13.5v-.4c9.1-2.7,12.3-8.2,12.3-15.9,0-13.5-8.6-20.2-30.7-20.2h-37.2v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5h37.7v-14.5h-5v-10.3h3.1c3.4,0,5,1.6,5.4,5.8l1.8,19h28.7ZM538.8,52.5c0,12.5-3.4,18.6-8.9,18.6s-8.9-6.1-8.9-18.6,3.4-18,8.9-18,8.9,5.5,8.9,18M567.1,52c0-23.2-16.4-36.2-37.2-36.2s-37.2,13-37.2,36.2,15.6,36.2,37.2,36.2,37.2-13,37.2-36.2" fill="#160b00"/>
       </svg>
@@ -475,7 +477,8 @@
         </div>
         <button type="button" class="coord-go" id="paper-pdf">Descargar PDF en CMYK</button>
         <button type="button" class="coord-go paper-alt" id="paper-svg">Descargar SVG</button>
-        <div class="hint" id="paper-hint">Para exportar, elegí el mapa Gris en la sección Mapa.</div>
+        <div class="hint" id="paper-hint">Para exportar el mapa, elegí Gris en la sección Mapa.</div>
+        <button type="button" class="coord-go paper-alt" id="paper-globe">Descargar globo (PDF en CMYK)</button>
       </div>
     </div>
 
@@ -522,7 +525,7 @@
   </div>
 </div>
 
-<button type="button" id="globe" title="Copiar globo como SVG (CMYK) al portapapeles" aria-label="Globo terráqueo con el área visible. Clic para copiar como SVG CMYK">
+<button type="button" id="globe" title="Clic: copiar el globo como SVG. Rueda: acercar o alejar el globo" aria-label="Globo terráqueo con el área visible. Clic para copiar como SVG">
   <svg id="globe-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
   <span class="globe-toast" id="globe-toast"></span>
 </button>
@@ -581,8 +584,8 @@
     layers: [
       {"id": "tierra", "type": "background", "paint": {"background-color": "#e7e8e3"}},
       {"id": "zona-industrial-y-militar", "type": "fill", "source": "openmaptiles", "source-layer": "landuse", "minzoom": 12, "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["match", ["get", "class"], ["industrial", "military"], true, false]], "layout": {"visibility": "none"}, "paint": {"fill-color": "#c4c4c2"}},
-      {"id": "agua", "type": "fill", "source": "openmaptiles", "source-layer": "water", "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "paint": {"fill-color": "#b7d2db"}},
-      {"id": "rios", "type": "line", "source": "openmaptiles", "source-layer": "waterway", "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#b7d2db", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.8, 14, 2.5, 18, 8]}},
+      {"id": "agua", "type": "fill", "source": "openmaptiles", "source-layer": "water", "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "paint": {"fill-color": "#c7eafb"}},
+      {"id": "rios", "type": "line", "source": "openmaptiles", "source-layer": "waterway", "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#c7eafb", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.8, 14, 2.5, 18, 8]}},
       {"id": "muelles", "type": "fill", "source": "openmaptiles", "source-layer": "transportation", "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["match", ["get", "class"], ["pier"], true, false]], "paint": {"fill-color": "#c4c4c2"}},
       {"id": "muelles-linea", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["pier"], true, false]], "paint": {"line-color": "#c4c4c2", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 13, 0.8, 16, 4, 18, 10]}},
       {"id": "edificios", "type": "fill", "source": "openmaptiles", "source-layer": "building", "minzoom": 13, "paint": {"fill-color": "#d5d5d5", "fill-outline-color": "#c2c2c0"}},
@@ -592,7 +595,7 @@
       {"id": "autopistas", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "minzoom": 5, "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["motorway"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, 0.6, 12, 2.6, 14, 4.6, 16, 10, 18, 24]}},
       {"id": "limite-provincias", "type": "line", "source": "openmaptiles", "source-layer": "boundary", "filter": ["all", ["==", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]], "paint": {"line-color": "#9a9a98", "line-width": 1, "line-dasharray": [2, 2]}},
       {"id": "limite-internacional", "type": "line", "source": "openmaptiles", "source-layer": "boundary", "filter": ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], "layout": {"line-join": "round"}, "paint": {"line-color": "#9a9a98", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.9, 12, 2]}},
-      {"id": "nombres-agua", "type": "symbol", "source": "openmaptiles", "source-layer": "water_name", "filter": ["all", ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false], ["any", ["match", ["get", "class"], ["ocean", "sea", "bay", "strait"], true, false], ["<", ["zoom"], 13]]], "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": 12}, "paint": {"text-color": "#5f7f8a", "text-halo-color": "#b7d2db", "text-halo-width": 1.2}},
+      {"id": "nombres-agua", "type": "symbol", "source": "openmaptiles", "source-layer": "water_name", "filter": ["all", ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false], ["any", ["match", ["get", "class"], ["ocean", "sea", "bay", "strait"], true, false], ["<", ["zoom"], 13]]], "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": 12}, "paint": {"text-color": "#4f87a3", "text-halo-color": "#c7eafb", "text-halo-width": 1.2}},
       {"id": "nombres-pueblos", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["town", "village"], true, false], "minzoom": 9, "maxzoom": 15, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": 12}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}},
       {"id": "nombres-ciudades", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["city"], true, false], "minzoom": 4, "maxzoom": 15, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": ["interpolate", ["linear"], ["zoom"], 4, 11, 12, 17]}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}},
       {"id": "nombres-paises", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["country"], true, false], "maxzoom": 8, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": ["interpolate", ["linear"], ["zoom"], 2, 10, 6, 16]}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}}
@@ -971,34 +974,54 @@
   });
 
   // --- Globo terráqueo: muestra en tiempo real el área visible del mapa ---
-  // Clic = copia el globo como SVG con colores CMYK al portapapeles.
+  // Clic = copia el globo como SVG (RGB) al portapapeles. El PDF en CMYK se baja desde Papel.
+  // Rueda del mouse sobre el globo = acerca o aleja solo el globo.
   // Colores CMYK (%) con su equivalente RGB aproximado para verlo en pantalla.
   const GLOBE_COLORS = {
-    ocean:  { cmyk: [30, 0, 0, 0],   rgb: '#b3e1f7' },
+    ocean:  { cmyk: [20, 0, 0, 0],   rgb: '#c7eafb' },
     land:   { cmyk: [0, 0, 0, 0],    rgb: '#ffffff' },
-    border: { cmyk: [0, 0, 0, 70],   rgb: '#58595b' },
+    border: { cmyk: [0, 0, 0, 70],   rgb: '#6d6e71' },
     frame:  { cmyk: [0, 0, 0, 100],  rgb: '#231f20' }
   };
   const globeBtn = document.getElementById('globe');
   const globeSvg = document.getElementById('globe-svg');
   const globeToast = document.getElementById('globe-toast');
   const GLOBE_LIBS_OK = typeof d3 !== 'undefined' && typeof d3.geoOrthographic === 'function';
-  let globeLand = null;
+  let globeLand = null;    // costas simples, para el globo entero
+  let globeLandFina = null; // costas detalladas, para el globo acercado
+  let globeFinaPedida = false;
+  let globeFactor = 1;     // ajuste manual con la rueda
   let globeRaf = 0;
   let globeToastTimer = null;
 
-  // Atributos de pintura de un trazado. Para pantalla: fill/stroke RGB.
-  // Para exportar: style con RGB de respaldo y luego device-cmyk() (SVG2). Los programas
-  // que no entienden device-cmyk ignoran la 2ª declaración y usan el RGB.
-  function globePaint(paint, asCmyk){
-    const props = Object.keys(paint);
-    if (!asCmyk) return props.map(prop => prop + '="' + GLOBE_COLORS[paint[prop]].rgb + '"').join(' ');
-    const decl = props.map(prop => {
-      const c = GLOBE_COLORS[paint[prop]];
-      const cmyk = c.cmyk.map(v => +(v / 100).toFixed(2)).join(' ');
-      return prop + ':' + c.rgb + ';' + prop + ':device-cmyk(' + cmyk + ')';
+  // Diámetro angular que muestra el globo (180 = esfera entera): seis veces el área visible,
+  // con un mínimo de 18 grados, o más si hace falta para que se vea alguna costa
+  function globeAuto(){
+    const canvas = map.getCanvas();
+    const c = map.getCenter();
+    const gradosPorPx = 360 / (512 * Math.pow(2, map.getZoom())) * Math.cos(c.lat * Math.PI / 180);
+    const grados = Math.max(18, Math.min(180, Math.max(canvas.clientWidth, canvas.clientHeight) * gradosPorPx * 6));
+    if (!globeLand || grados > 90) return grados;
+    let costa = Math.PI;
+    globeLand.forEach(p => p.coords.forEach(anillo => anillo.forEach(pt => {
+      costa = Math.min(costa, d3.geoDistance(pt, [c.lng, c.lat]));
+    })));
+    return Math.max(grados, Math.min(180, costa * 180 / Math.PI * 3.4));
+  }
+  function globeDiametro(){ return Math.max(6, Math.min(180, globeAuto() * globeFactor)); }
+
+  // Separa las costas en polígonos con centro y radio, para proyectar solo los que se ven
+  function prepararCostas(topo){
+    const polis = [];
+    topojson.feature(topo, topo.objects.land).features.forEach(f => {
+      (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(coords => {
+        const centro = d3.geoCentroid({ type: 'Polygon', coordinates: coords });
+        let radio = 0;
+        coords[0].forEach(pt => { radio = Math.max(radio, d3.geoDistance(centro, pt)); });
+        polis.push({ coords, centro, radio });
+      });
     });
-    return 'style="' + decl.join(';') + '"';
+    return polis;
   }
 
   // Anillo (lon/lat) del área visible: muestrea los bordes de la pantalla
@@ -1028,48 +1051,88 @@
     return ring;
   }
 
-  // Devuelve el contenido del SVG del globo. size = lado del lienzo, asCmyk = exportación
-  function buildGlobeMarkup(size, asCmyk){
-    const R = size * 0.48;
-    const k = R / 96;
+  // Trazados del globo. size = ancho del lienzo, exportar = más precisión.
+  // Entero es un círculo; acercado (menos de 90 grados) es un recuadro de 3 x 2
+  function globeShapes(size, exportar){
+    const diametro = globeDiametro();
+    const recuadro = diametro < 90;
+    const alto = recuadro ? Math.round(size * 2 / 3) : size;
+    const k = size / 200;
+    const m = size * (recuadro ? 0.005 : 0.02); // aire para el trazo del borde
+    const R = size / 2 - m;
     const c = map.getCenter();
+    const centro = [c.lng, Math.max(-89, Math.min(89, c.lat))];
+    const semi = diametro / 2;
+    const seno = Math.sin(semi * Math.PI / 180);
+    const alcance = recuadro ? Math.asin(1.21 * seno) : semi * Math.PI / 180;
     const proj = d3.geoOrthographic()
-      .scale(R)
-      .translate([size / 2, size / 2])
-      .rotate([-c.lng, -Math.max(-89, Math.min(89, c.lat)), 0])
-      .clipAngle(90)
-      .precision(asCmyk ? 0.1 : 0.5);
-    const path = d3.geoPath(proj).digits(asCmyk ? 2 : 1);
-    const sphere = path({ type: 'Sphere' });
-    const land = globeLand ? path(globeLand) : '';
+      .scale(R / seno)
+      .translate([size / 2, alto / 2])
+      .rotate([-centro[0], -centro[1], 0])
+      .clipAngle(alcance * 180 / Math.PI)
+      .precision(exportar ? 0.1 : 0.5);
+    if (recuadro) proj.clipExtent([[m, m], [size - m, alto - m]]);
+    const path = d3.geoPath(proj).digits(exportar ? 2 : 1);
+    const caja = (x0, y0, x1, y1) => {
+      [x0, y0, x1, y1] = [x0, y0, x1, y1].map(v => +v.toFixed(2));
+      return 'M' + x0 + ',' + y0 + 'L' + x1 + ',' + y0 + 'L' + x1 + ',' + y1 + 'L' + x0 + ',' + y1 + 'Z';
+    };
+    const sphere = recuadro ? caja(m, m, size - m, alto - m) : path({ type: 'Sphere' });
+    const costas = (recuadro && globeLandFina) || globeLand;
+    const land = costas ? path({
+      type: 'MultiPolygon',
+      coordinates: costas.filter(p => d3.geoDistance(p.centro, centro) <= p.radio + alcance).map(p => p.coords)
+    }) || '' : '';
     const ring = getViewRing();
-    const frame = ring ? path({ type: 'LineString', coordinates: ring }) : '';
+    let frame = ring ? path({ type: 'LineString', coordinates: ring }) || '' : '';
+    if (ring) {
+      // Si el área visible es muy chica para verse, la marca un rectángulo de tamaño fijo
+      const b = path.bounds({ type: 'LineString', coordinates: ring });
+      const mw = size * 0.035, mh = mw * 2 / 3;
+      if (b[1][0] - b[0][0] < mw * 2 && b[1][1] - b[0][1] < mw * 2) {
+        frame = caja(size / 2 - mw, alto / 2 - mh, size / 2 + mw, alto / 2 + mh);
+      }
+    }
     const sw = v => +(v * k).toFixed(2);
-    const P = paint => globePaint(paint, asCmyk);
-    return '' +
-      '<path id="oceano" d="' + sphere + '" ' + P({ fill: 'ocean' }) + '/>' +
-      '<path id="continentes" d="' + land + '" ' + P({ fill: 'land', stroke: 'border' }) + ' stroke-width="' + sw(0.9) + '" stroke-linejoin="round"/>' +
-      '<path id="borde" d="' + sphere + '" fill="none" ' + P({ stroke: 'border' }) + ' stroke-width="' + sw(1.2) + '"/>' +
-      (frame ? '<path id="area-visible" d="' + frame + '" fill="none" ' + P({ stroke: 'frame' }) + ' stroke-width="' + sw(2.4) + '" stroke-linejoin="round"/>' : '');
+    const trazados = [
+      { id: 'oceano', d: sphere, fill: 'ocean' },
+      { id: 'continentes', d: land, fill: 'land', stroke: 'border', sw: sw(0.9) },
+      { id: 'borde', d: sphere, stroke: 'border', sw: sw(1.2) },
+      { id: 'area-visible', d: frame, stroke: 'frame', sw: sw(2.4) }
+    ].filter(f => f.d);
+    return { ancho: size, alto, recuadro, trazados };
+  }
+
+  function globeMarkup(g){
+    return g.trazados.map(f =>
+      '<path id="' + f.id + '" d="' + f.d + '" fill="' + (f.fill ? GLOBE_COLORS[f.fill].rgb : 'none') + '"' +
+      (f.stroke ? ' stroke="' + GLOBE_COLORS[f.stroke].rgb + '" stroke-width="' + f.sw + '" stroke-linejoin="round"' : '') + '/>').join('\n');
   }
 
   function renderGlobe(){
     globeRaf = 0;
     if (!GLOBE_LIBS_OK) return;
-    globeSvg.innerHTML = buildGlobeMarkup(200, false);
+    if (globeDiametro() < 90 && !globeFinaPedida && typeof topojson !== 'undefined') {
+      globeFinaPedida = true;
+      fetch('https://unpkg.com/world-atlas@2.0.2/land-50m.json')
+        .then(r => r.json())
+        .then(topo => { globeLandFina = prepararCostas(topo); scheduleGlobe(); })
+        .catch(err => { console.warn('No se pudieron cargar las costas detalladas:', err); });
+    }
+    const g = globeShapes(200, false);
+    globeBtn.classList.toggle('recuadro', g.recuadro);
+    globeSvg.setAttribute('viewBox', '0 0 ' + g.ancho + ' ' + g.alto);
+    globeSvg.innerHTML = globeMarkup(g);
   }
   function scheduleGlobe(){
     if (!globeRaf) globeRaf = requestAnimationFrame(renderGlobe);
   }
 
+  const GLOBE_EXPORT = 512;
   function buildGlobeExportSvg(){
-    const size = 512;
-    const cm = GLOBE_COLORS;
-    const legend = 'Océano C' + cm.ocean.cmyk[0] + ' | Bordes K' + cm.border.cmyk[3] + ' | Área visible K' + cm.frame.cmyk[3];
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">\n' +
-      '<!-- ' + legend + ' (CMYK %, sintaxis device-cmyk con RGB de respaldo) -->\n' +
-      buildGlobeMarkup(size, true).replace(/<path /g, '\n<path ') + '\n</svg>\n';
+    const g = globeShapes(GLOBE_EXPORT, true);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + g.ancho + '" height="' + g.alto + '" viewBox="0 0 ' + g.ancho + ' ' + g.alto + '">\n' +
+      globeMarkup(g) + '\n</svg>\n';
   }
 
   function showGlobeToast(msg, isErr){
@@ -1096,7 +1159,7 @@
         ta.remove();
         if (!ok) throw e;
       }
-      showGlobeToast('SVG CMYK copiado');
+      showGlobeToast('SVG copiado');
     } catch (err) {
       console.error('Error al copiar globo:', err);
       showGlobeToast('No se pudo copiar', true);
@@ -1105,6 +1168,12 @@
 
   if (GLOBE_LIBS_OK) {
     globeBtn.addEventListener('click', copyGlobeSvg);
+    globeBtn.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const d = Math.max(6, Math.min(180, globeDiametro() * (e.deltaY > 0 ? 1.15 : 1 / 1.15)));
+      globeFactor = d / globeAuto();
+      scheduleGlobe();
+    }, { passive: false });
     // Escribir "globo" (fuera de campos de texto) muestra/oculta el globo
     let typed = '';
     let typedTimer = null;
@@ -1129,7 +1198,7 @@
     if (typeof topojson !== 'undefined') {
       fetch('https://unpkg.com/world-atlas@2.0.2/land-110m.json')
         .then(r => r.json())
-        .then(topo => { globeLand = topojson.feature(topo, topo.objects.land); scheduleGlobe(); })
+        .then(topo => { globeLand = prepararCostas(topo); scheduleGlobe(); })
         .catch(err => console.warn('No se pudo cargar la geometría del globo:', err));
     }
   } else {
@@ -1147,7 +1216,7 @@
   // Colores para papel prensa (CMYK %): celeste sin negro, tierra apenas cálida, grises en K puro, textos K100
   const PAPEL_COLORES = {
     tierra:    { cmyk: [0, 0, 5, 15],  rgb: '#dedfd6' },
-    agua:      { cmyk: [20, 0, 0, 0],  rgb: '#c8e9f9' },
+    agua:      { cmyk: [20, 0, 0, 0],  rgb: '#c7eafb' },
     zona:      { cmyk: [0, 0, 0, 45],  rgb: '#a0a2a5' },
     edificios: { cmyk: [0, 0, 0, 30],  rgb: '#bcbec0' },
     calles:    { cmyk: [0, 0, 0, 0],   rgb: '#ffffff' },
@@ -1435,10 +1504,8 @@
   const n2 = v => +v.toFixed(2);
 
   function papelSvg(d){
-    const color = (prop, id) => {
-      const c = PAPEL_COLORES[id];
-      return prop + ':' + c.rgb + ';' + prop + ':device-cmyk(' + c.cmyk.map(v => v / 100).join(' ') + ')';
-    };
+    // Colores en RGB y en atributos simples: Illustrator no lee device-cmyk y pinta todo de negro
+    const color = (prop, id) => prop + '="' + PAPEL_COLORES[id].rgb + '"';
     const trazo = (pts, cerrar) => 'M' + pts.map(p => n2(p[0]) + ' ' + n2(p[1])).join('L') + (cerrar ? 'Z' : '');
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const W = n2(d.W), H = n2(d.H);
@@ -1446,27 +1513,27 @@
       '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">',
       '<clipPath id="recorte"><rect width="' + W + '" height="' + H + '"/></clipPath>',
       '<g id="mapa" clip-path="url(#recorte)">',
-      '<rect id="tierra" x="' + -PAPEL_SANGRADO + '" y="' + -PAPEL_SANGRADO + '" width="' + n2(d.W + 2 * PAPEL_SANGRADO) + '" height="' + n2(d.H + 2 * PAPEL_SANGRADO) + '" style="' + color('fill', 'tierra') + '"/>'];
+      '<rect id="tierra" x="' + -PAPEL_SANGRADO + '" y="' + -PAPEL_SANGRADO + '" width="' + n2(d.W + 2 * PAPEL_SANGRADO) + '" height="' + n2(d.H + 2 * PAPEL_SANGRADO) + '" ' + color('fill', 'tierra') + '/>'];
     d.capas.filter(c => c.tipo !== 'texto').forEach(c => {
       if (c.tipo === 'area') {
-        o.push('<g id="' + c.id + '" style="' + color('fill', c.color) + ';fill-rule:evenodd">');
+        o.push('<g id="' + c.id + '" ' + color('fill', c.color) + ' fill-rule="evenodd">');
         c.items.forEach(p => o.push('<path d="' + p.map(r => trazo(r, true)).join('') + '"/>'));
       } else {
-        o.push('<g id="' + c.id + '" style="fill:none;' + color('stroke', c.color) + ';stroke-linejoin:round;stroke-linecap:' + (c.guiones ? 'butt;stroke-dasharray:' + c.guiones.join(' ') : 'round') + '">');
+        o.push('<g id="' + c.id + '" fill="none" ' + color('stroke', c.color) + ' stroke-linejoin="round" ' + (c.guiones ? 'stroke-dasharray="' + c.guiones.join(' ') + '"' : 'stroke-linecap="round"') + '>');
         c.items.forEach(({ ancho, trazos }) => trazos.forEach(t => o.push('<path stroke-width="' + ancho + '" d="' + trazo(t) + '"/>')));
       }
       o.push('</g>');
     });
     o.push('</g>');
     d.capas.filter(c => c.tipo === 'texto').forEach(c => {
-      o.push('<g id="' + c.id + '" font-family="Chivo" font-size="' + c.cuerpo + '" text-anchor="middle" style="' + color('fill', c.color) + '">');
+      o.push('<g id="' + c.id + '" font-family="Chivo" font-size="' + c.cuerpo + '" text-anchor="middle" ' + color('fill', c.color) + '>');
       c.items.forEach(t => {
         const y0 = t.y + c.cuerpo * 0.35 - (t.renglones.length - 1) * c.cuerpo * 0.55;
         o.push('<text>' + t.renglones.map((r, i) => '<tspan x="' + n2(t.x) + '" y="' + n2(y0 + i * c.cuerpo * 1.1) + '">' + esc(r) + '</tspan>').join('') + '</text>');
       });
       o.push('</g>');
     });
-    o.push('<g id="credito" font-family="Chivo" font-size="5" style="' + color('fill', 'texto') + '">');
+    o.push('<g id="credito" font-family="Chivo" font-size="5" ' + color('fill', 'texto') + '>');
     d.credito.forEach((r, i) => o.push('<text x="4" y="' + n2(d.H - 4 - (d.credito.length - 1 - i) * 6) + '">' + esc(r) + '</text>'));
     o.push('</g>', '</svg>', '');
     return new Blob([o.join('\n')], { type: 'image/svg+xml' });
@@ -1514,6 +1581,44 @@
     return doc.output('blob');
   }
 
+  function bajarArchivo(blob, nombre){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+
+  // El globo tal como se ve, en vectores CMYK
+  async function exportarGlobo(){
+    try {
+      await cargarScript(JSPDF_URL);
+      const g = globeShapes(GLOBE_EXPORT, true);
+      const doc = new jspdf.jsPDF({ unit: 'pt', format: [g.ancho, g.alto], orientation: g.recuadro ? 'landscape' : 'portrait', putOnlyUsedFonts: true, compress: true });
+      const op = (id, letra) => GLOBE_COLORS[id].cmyk.map(v => v / 100).join(' ') + ' ' + letra;
+      const o = ['q 1 j'];
+      g.trazados.forEach(f => {
+        if (f.fill) o.push(op(f.fill, 'k'));
+        if (f.stroke) o.push(op(f.stroke, 'K'), f.sw + ' w');
+        for (const [, letra, x, y] of f.d.matchAll(/([MLZ])(?:(-?[\d.]+),(-?[\d.]+))?/g)) {
+          o.push(letra === 'Z' ? 'h' : x + ' ' + n2(g.alto - y) + (letra === 'M' ? ' m' : ' l'));
+        }
+        o.push(f.fill && f.stroke ? 'B' : f.fill ? 'f' : 'S');
+      });
+      o.push('Q');
+      doc.internal.write(o.join('\n'));
+      bajarArchivo(doc.output('blob'), 'Globo.pdf');
+      showPaperToast('Globo descargado');
+    } catch (err) {
+      console.error('Error al exportar el globo:', err);
+      showPaperToast('No se pudo exportar el globo: ' + err.message, true);
+    }
+  }
+  if (GLOBE_LIBS_OK) document.getElementById('paper-globe').addEventListener('click', exportarGlobo);
+  else document.getElementById('paper-globe').style.display = 'none';
+
   async function exportarPapel(formato){
     if (map.getPitch() > 0.5) {
       showPaperToast('El mapa está inclinado: enderezalo con la flecha de abajo a la izquierda', true);
@@ -1527,13 +1632,7 @@
       await new Promise(ok => setTimeout(ok, 30)); // deja pintar el aviso
       const d = armarPapel();
       const blob = formato === 'pdf' ? await papelPdf(d) : papelSvg(d);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = d.nombre + '.' + formato;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      bajarArchivo(blob, d.nombre + '.' + formato);
       showPaperToast(formato.toUpperCase() + ' descargado');
     } catch (err) {
       console.error('Error al exportar para papel:', err);
