@@ -245,6 +245,26 @@
   .map-ctrl-btn svg{ width: 15px; height:15px; }
 
 
+  /* Exportar para papel */
+  .paper-row{ display:flex; align-items:center; gap:10px; padding:4px 2px; }
+  .paper-row label{ font-size:12px; flex:0 0 58px; }
+  .paper-row + .coord-go{ margin-top:6px; }
+  .coord-go:disabled{ opacity:.45; cursor:default; }
+  .coord-go.paper-alt{ margin-top:6px; background:#fff; color:var(--text); border:1px solid var(--panel-border); }
+  .coord-go.paper-alt:not(:disabled):hover{ background:var(--accent-soft); }
+  #paper-overlay{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4; display:none; }
+  #paper-overlay.visible{ display:block; }
+  #paper-frame{ position:absolute; outline:1.5px solid var(--accent); box-shadow:0 0 0 9999px rgba(43,42,37,0.28); }
+  #paper-toast{
+    position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+    z-index:12; max-width:calc(100vw - 32px);
+    font-size:12.5px; padding:7px 14px; border-radius:999px;
+    background:var(--accent); color:#fff;
+    opacity:0; pointer-events:none; transition:opacity 0.15s ease;
+  }
+  #paper-toast.visible{ opacity:1; }
+  #paper-toast.err{ background:#b3492f; }
+
   /* Globo terráqueo (minimapa de ubicación) */
   #globe{
     position:absolute;
@@ -307,7 +327,7 @@
 
 <div class="panel" id="panel">
   <div class="panel-header" id="panel-toggle">
-    <div class="brand" title="Desarrollado por Boris Diaduch - v0.1.3">
+    <div class="brand" title="Desarrollado por Boris Diaduch - v0.1.4">
       <svg class="logo" viewBox="0 0 567.1 88.2" xmlns="http://www.w3.org/2000/svg">
         <path d="M40.6,40.5c0,5-1.8,7.2-6.7,7.2h-2v-14.5h2c4.8,0,6.7,2.3,6.7,7.3M71.7,87v-14.5h-.9c-.9,0-2.1-.7-2.5-2.5l-.6-3c-1.8-9-5.3-12-12.1-13.5v-.4c9.1-2.7,12.3-8.2,12.3-15.9,0-13.5-8.6-20.2-30.7-20.2H0v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7H0v14.5h37.7v-14.5h-5v-10.3h3.1c3.4,0,5,1.6,5.4,5.8l1.8,19h28.7ZM85.5,14.6h14.7l10.3-8.6V0h-22.9l-2.1,14.6ZM75,87h38.6v-14.5h-2.8c-1,0-2.7-1.7-2.7-2.7v-35.1c0-1,1.7-2.7,2.7-2.7h2.8v-15h-38.6v15h2.8c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.8v14.5ZM161.9,52.5c0,12.5-3.4,18.6-8.9,18.6s-8.9-6.1-8.9-18.6,3.4-18,8.9-18,8.9,5.5,8.9,18M190.2,52c0-23.2-16.4-36.2-37.2-36.2s-37.2,13-37.2,36.2,15.6,36.2,37.2,36.2,37.2-13,37.2-36.2M206,87h30.2v-14.5h-5.5v-20.3h.3l19.2,34.8h24.1v-52.3c0-1,1.7-2.7,2.7-2.7h2v-15h-29.5v15h5.2v16.3h-.3l-17.2-31.3h-31.2v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5ZM282.3,87h62.5v-25.4h-16.5l-2.1,9.7h-11.2v-12h15.1v-16.1h-15.1v-10h11l2.3,7.9h15.7v-24.1h-61.7v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5ZM382.6,88.2c5.9,0,12.7-1.3,15.5-3.1,1.8,0,2.7,1.9,2.7,1.9h13.5v-19.9c0-1,1.7-2.7,2.7-2.7h1.1v-14.5h-33.5v14.1h3.8v7.1c-.7.2-1.5.3-2.4.3-7.6,0-9.4-7.3-9.4-19.8s4.6-17.8,12.3-17.8,2.4.1,3.2.2l2.7,8.5h17.4v-25.5h-18.2c-3.4-.7-7-1.2-10.8-1.2-21,0-35.3,12.9-35.3,37.1s12.4,35.3,34.7,35.3M461,40.5c0,5-1.8,7.2-6.7,7.2h-2v-14.5h2c4.8,0,6.7,2.3,6.7,7.3M492.1,87v-14.5h-.9c-.9,0-2.1-.7-2.5-2.5l-.6-3c-1.8-9-5.3-12-12.1-13.5v-.4c9.1-2.7,12.3-8.2,12.3-15.9,0-13.5-8.6-20.2-30.7-20.2h-37.2v15h2.4c1,0,2.7,1.7,2.7,2.7v35.1c0,1-1.7,2.7-2.7,2.7h-2.4v14.5h37.7v-14.5h-5v-10.3h3.1c3.4,0,5,1.6,5.4,5.8l1.8,19h28.7ZM538.8,52.5c0,12.5-3.4,18.6-8.9,18.6s-8.9-6.1-8.9-18.6,3.4-18,8.9-18,8.9,5.5,8.9,18M567.1,52c0-23.2-16.4-36.2-37.2-36.2s-37.2,13-37.2,36.2,15.6,36.2,37.2,36.2,37.2-13,37.2-36.2" fill="#160b00"/>
       </svg>
@@ -345,6 +365,7 @@
           <option value="liberty" selected>Estándar</option>
           <option value="outdoors">Relieve</option>
           <option value="outdoors2">Personalizado</option>
+          <option value="gris">Gris</option>
         </select>
       </div>
       </div>
@@ -417,6 +438,44 @@
           <span class="slider"></span>
         </label>
       </div>
+
+      <div class="row">
+        <span class="label">Zonas industriales y militares
+          <span class="desc">Solo en el mapa Gris</span>
+        </span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-zones">
+          <span class="slider"></span>
+        </label>
+      </div>
+      </div>
+    </div>
+
+    <div class="subsection collapsed" id="paper-section">
+      <div class="subsection-header" id="paper-toggle">
+        <span>Papel</span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 7l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="subsection-body">
+        <div class="paper-row">
+          <label for="paper-cols">Ancho</label>
+          <select id="paper-cols" class="basemap-select">
+            <option value="1">1 columna (4,7 cm)</option>
+            <option value="2" selected>2 columnas (9,9 cm)</option>
+            <option value="3">3 columnas (15,1 cm)</option>
+            <option value="4">4 columnas (20,3 cm)</option>
+            <option value="5">5 columnas (25,5 cm)</option>
+          </select>
+        </div>
+        <div class="paper-row">
+          <label for="paper-height">Alto (cm)</label>
+          <input type="number" id="paper-height" class="basemap-select" min="2" max="34" step="1" value="10">
+        </div>
+        <button type="button" class="coord-go" id="paper-pdf">Descargar PDF en CMYK</button>
+        <button type="button" class="coord-go paper-alt" id="paper-svg">Descargar SVG</button>
+        <div class="hint" id="paper-hint">Para exportar, elegí el mapa Gris en la sección Mapa.</div>
       </div>
     </div>
 
@@ -468,6 +527,9 @@
   <span class="globe-toast" id="globe-toast"></span>
 </button>
 
+<div id="paper-overlay" aria-hidden="true"><div id="paper-frame"></div></div>
+<div id="paper-toast" role="status"></div>
+
 <svg width="0" height="0" style="position:absolute; overflow:hidden;" aria-hidden="true">
   <defs>
     <filter id="levels-filter" x="-20%" y="-20%" width="140%" height="140%">
@@ -510,6 +572,33 @@
   const OUTDOORS_URL = 'https://api.maptiler.com/maps/outdoor-v2/style.json?key=' + MAPTILER_API_KEY;
   const OUTDOORS2_URL = 'https://api.maptiler.com/maps/01a03c4d-2e0e-7f2f-963e-109f8b69dd65/style.json?key=' + MAPTILER_API_KEY;
 
+  // Mapa Gris: estilo propio sobre las teselas de OpenFreeMap (datos de OpenStreetMap)
+  const GRIS_STYLE = {
+    version: 8,
+    name: "Gris",
+    sources: {"openmaptiles": {"type": "vector", "url": "https://tiles.openfreemap.org/planet"}},
+    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+    layers: [
+      {"id": "tierra", "type": "background", "paint": {"background-color": "#e7e8e3"}},
+      {"id": "zona-industrial-y-militar", "type": "fill", "source": "openmaptiles", "source-layer": "landuse", "minzoom": 12, "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["match", ["get", "class"], ["industrial", "military"], true, false]], "layout": {"visibility": "none"}, "paint": {"fill-color": "#c4c4c2"}},
+      {"id": "agua", "type": "fill", "source": "openmaptiles", "source-layer": "water", "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "paint": {"fill-color": "#b7d2db"}},
+      {"id": "rios", "type": "line", "source": "openmaptiles", "source-layer": "waterway", "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#b7d2db", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.8, 14, 2.5, 18, 8]}},
+      {"id": "muelles", "type": "fill", "source": "openmaptiles", "source-layer": "transportation", "filter": ["all", ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false], ["match", ["get", "class"], ["pier"], true, false]], "paint": {"fill-color": "#c4c4c2"}},
+      {"id": "muelles-linea", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["pier"], true, false]], "paint": {"line-color": "#c4c4c2", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 13, 0.8, 16, 4, 18, 10]}},
+      {"id": "edificios", "type": "fill", "source": "openmaptiles", "source-layer": "building", "minzoom": 13, "paint": {"fill-color": "#d5d5d5", "fill-outline-color": "#c2c2c0"}},
+      {"id": "calles-menores", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "minzoom": 12, "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["minor", "service", "track", "busway"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 0.5, 14, 1.6, 16, 4.5, 18, 12]}},
+      {"id": "calles-secundarias", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "minzoom": 9, "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["secondary", "tertiary"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 9, 0.5, 12, 1.4, 14, 3, 16, 7, 18, 17]}},
+      {"id": "avenidas-y-rutas", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "minzoom": 7, "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["primary", "trunk"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 7, 0.7, 12, 2, 14, 4, 16, 8.5, 18, 20]}},
+      {"id": "autopistas", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "minzoom": 5, "filter": ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["motorway"], true, false], ["!=", ["get", "brunnel"], "tunnel"]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, 0.6, 12, 2.6, 14, 4.6, 16, 10, 18, 24]}},
+      {"id": "limite-provincias", "type": "line", "source": "openmaptiles", "source-layer": "boundary", "filter": ["all", ["==", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]], "paint": {"line-color": "#9a9a98", "line-width": 1, "line-dasharray": [2, 2]}},
+      {"id": "limite-internacional", "type": "line", "source": "openmaptiles", "source-layer": "boundary", "filter": ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], "layout": {"line-join": "round"}, "paint": {"line-color": "#9a9a98", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.9, 12, 2]}},
+      {"id": "nombres-agua", "type": "symbol", "source": "openmaptiles", "source-layer": "water_name", "filter": ["all", ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false], ["any", ["match", ["get", "class"], ["ocean", "sea", "bay", "strait"], true, false], ["<", ["zoom"], 13]]], "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": 12}, "paint": {"text-color": "#5f7f8a", "text-halo-color": "#b7d2db", "text-halo-width": 1.2}},
+      {"id": "nombres-pueblos", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["town", "village"], true, false], "minzoom": 9, "maxzoom": 15, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": 12}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}},
+      {"id": "nombres-ciudades", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["city"], true, false], "minzoom": 4, "maxzoom": 15, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": ["interpolate", ["linear"], ["zoom"], 4, 11, 12, 17]}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}},
+      {"id": "nombres-paises", "type": "symbol", "source": "openmaptiles", "source-layer": "place", "filter": ["match", ["get", "class"], ["country"], true, false], "maxzoom": 8, "layout": {"text-field": ["coalesce", ["get", "name:es"], ["get", "name:latin"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-max-width": 8, "text-size": ["interpolate", ["linear"], ["zoom"], 2, 10, 6, 16]}, "paint": {"text-color": "#6f7372", "text-halo-color": "#e7e8e3", "text-halo-width": 1.2}}
+    ]
+  };
+
   // Estado de los toggles
   const state = {
     labels: true,
@@ -517,7 +606,8 @@
     boundaries: true,
     countries: true,
     rivers: true,
-    residential: true
+    residential: true,
+    zones: false
   };
 
   let switchTimeoutId = null;
@@ -691,10 +781,10 @@
       .map(l => l.id);
     const labelLayerIds = layers.filter(l => l.type === 'symbol' && !peakLayerIds.includes(l.id)).map(l => l.id);
     const roadLayerIds = layers
-      .filter(l => l.type !== 'symbol' && (l['source-layer'] === 'transportation' || /road|street|highway|bridge|tunnel/i.test(l.id)))
+      .filter(l => l.type !== 'symbol' && !/^muelles/.test(l.id) && (l['source-layer'] === 'transportation' || /road|street|highway|bridge|tunnel/i.test(l.id)))
       .map(l => l.id);
     const countryLayerIds = layers
-      .filter(l => l.type !== 'symbol' && (l['source-layer'] === 'country_border' || l['source-layer'] === 'country_border_disputed'))
+      .filter(l => l.type !== 'symbol' && (l['source-layer'] === 'country_border' || l['source-layer'] === 'country_border_disputed' || l.id === 'limite-internacional'))
       .map(l => l.id);
     const boundaryLayerIds = layers
       .filter(l => l.type !== 'symbol' && !countryLayerIds.includes(l.id) && (l['source-layer'] === 'boundary' || l['source-layer'] === 'sub_border' || /boundary|admin|l[ií]mite/i.test(l.id)))
@@ -717,6 +807,7 @@
     countryLayerIds.forEach(id => setVis(id, state.countries));
     riverLayerIds.forEach(id => setVis(id, state.rivers));
     residentialLayerIds.forEach(id => setVis(id, state.residential));
+    if (map.getLayer('zona-industrial-y-militar')) setVis('zona-industrial-y-militar', state.zones);
   }
 
   const toggleMap = {
@@ -725,7 +816,8 @@
     'toggle-boundaries': 'boundaries',
     'toggle-countries': 'countries',
     'toggle-rivers': 'rivers',
-    'toggle-residential': 'residential'
+    'toggle-residential': 'residential',
+    'toggle-zones': 'zones'
   };
   Object.keys(toggleMap).forEach(id => {
     document.getElementById(id).addEventListener('change', (e) => {
@@ -738,9 +830,11 @@
   const BASEMAP_URLS = {
     liberty: LIBERTY_URL,
     outdoors: OUTDOORS_URL,
-    outdoors2: OUTDOORS2_URL
+    outdoors2: OUTDOORS2_URL,
+    gris: GRIS_STYLE
   };
-  document.getElementById('basemap-select').addEventListener('change', (e) => {
+  const basemapSelect = document.getElementById('basemap-select');
+  basemapSelect.addEventListener('change', (e) => {
     isSwitching = true;
     armSwitchWatchdog();
     showStatus('Cargando mapa…');
@@ -808,12 +902,14 @@
   const panel = document.getElementById('panel');
   document.getElementById('panel-toggle').addEventListener('click', () => {
     panel.classList.toggle('collapsed');
+    updatePapel();
   });
 
   // Secciones colapsables del panel (tipo acordeón: sólo una abierta a la vez)
   const accordionSections = [
     { section: document.getElementById('basemap-section'), toggle: document.getElementById('basemap-toggle') },
     { section: document.getElementById('layers-section'), toggle: document.getElementById('layers-toggle') },
+    { section: document.getElementById('paper-section'), toggle: document.getElementById('paper-toggle') },
     { section: document.getElementById('levels-section'), toggle: document.getElementById('levels-toggle') }
   ];
   accordionSections.forEach(({ section, toggle }) => {
@@ -821,6 +917,7 @@
       const willOpen = section.classList.contains('collapsed');
       accordionSections.forEach(({ section: s }) => s.classList.add('collapsed'));
       if (willOpen) section.classList.remove('collapsed');
+      updatePapel();
     });
   });
 
@@ -1022,6 +1119,7 @@
         typed = '';
         globeBtn.classList.toggle('hidden');
         scheduleGlobe();
+        updatePapel();
       }
     });
     map.on('move', scheduleGlobe);
@@ -1037,6 +1135,426 @@
   } else {
     globeBtn.style.display = 'none';
   }
+
+  // --- Papel: exporta el recuadro del mapa Gris en vectores, a la medida impresa ---
+  const PAPEL_ANCHOS = { 1: 4.7, 2: 9.9, 3: 15.1, 4: 20.3, 5: 25.5 }; // columnas -> cm
+  const PT_POR_CM = 72 / 2.54;
+  const PAPEL_SANGRADO = 6; // pt que siguen por fuera del recorte
+  const CLIPPER_URL = 'https://unpkg.com/clipper-lib@6.4.2/clipper.js';
+  const JSPDF_URL = 'https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js';
+  const CHIVO_URL = 'https://unpkg.com/@expo-google-fonts/chivo@0.4.2/400Regular/Chivo_400Regular.ttf';
+
+  // Colores para papel prensa (CMYK %): celeste sin negro, grises en K puro, textos K100
+  const PAPEL_COLORES = {
+    tierra:    { cmyk: [0, 0, 0, 15],  rgb: '#dedfe0' },
+    agua:      { cmyk: [30, 0, 0, 0],  rgb: '#b3e1f7' },
+    zona:      { cmyk: [0, 0, 0, 45],  rgb: '#a0a2a5' },
+    edificios: { cmyk: [0, 0, 0, 30],  rgb: '#bcbec0' },
+    calles:    { cmyk: [0, 0, 0, 0],   rgb: '#ffffff' },
+    limites:   { cmyk: [0, 0, 0, 50],  rgb: '#939598' },
+    paises:    { cmyk: [0, 0, 0, 45],  rgb: '#a0a2a5' },
+    texto:     { cmyk: [0, 0, 0, 100], rgb: '#231f20' }
+  };
+  // Capas del estilo Gris, en orden de dibujo. ancho fijo en pt, o min = piso del ancho a escala
+  const PAPEL_CAPAS = [
+    { id: 'zona-industrial-y-militar', tipo: 'area',  color: 'zona' },
+    { id: 'agua',                      tipo: 'area',  color: 'agua' },
+    { id: 'rios',                      tipo: 'linea', color: 'agua', min: 0.5 },
+    { id: 'muelles',                   tipo: 'area',  color: 'zona' },
+    { id: 'muelles-linea',             tipo: 'linea', color: 'zona', min: 0.4 },
+    { id: 'edificios',                 tipo: 'area',  color: 'edificios', sueltos: true },
+    { id: 'calles-menores',            tipo: 'linea', color: 'calles', min: 0.4 },
+    { id: 'calles-secundarias',        tipo: 'linea', color: 'calles', min: 0.5 },
+    { id: 'avenidas-y-rutas',          tipo: 'linea', color: 'calles', min: 0.7 },
+    { id: 'autopistas',                tipo: 'linea', color: 'calles', min: 0.9 },
+    { id: 'limite-provincias',         tipo: 'linea', color: 'limites', ancho: 0.5, guiones: [1.5, 1.5] },
+    { id: 'limite-internacional',      tipo: 'linea', color: 'limites', ancho: 0.5 },
+    { id: 'nombres-agua',              tipo: 'texto', color: 'texto', cuerpo: 7 },
+    { id: 'nombres-pueblos',           tipo: 'texto', color: 'texto', cuerpo: 7.4 },
+    { id: 'nombres-ciudades',          tipo: 'texto', color: 'texto', cuerpo: 7.4 },
+    { id: 'nombres-paises',            tipo: 'texto', color: 'paises', cuerpo: 9.25, mayus: true }
+  ];
+
+  const papelSection = document.getElementById('paper-section');
+  const papelCols = document.getElementById('paper-cols');
+  const papelAlto = document.getElementById('paper-height');
+  const papelAviso = document.getElementById('paper-hint');
+  const papelBotones = [document.getElementById('paper-pdf'), document.getElementById('paper-svg')];
+  const papelMarco = document.getElementById('paper-frame');
+
+  function papelMedidas(){
+    const cols = +papelCols.value;
+    const alto = Math.max(2, Math.min(34, Math.round(parseFloat(papelAlto.value)) || 10));
+    return { cols, alto, W: PAPEL_ANCHOS[cols] * PT_POR_CM, H: alto * PT_POR_CM };
+  }
+
+  // Recuadro en pantalla: la mayor caja con esa proporción que entra en el área libre del mapa
+  function papelCaja(){
+    const { W, H } = papelMedidas();
+    const vw = window.innerWidth, vh = window.innerHeight, ancha = vw > 760;
+    const izq = ancha ? panel.getBoundingClientRect().right + 16 : 16;
+    const der = ancha && !globeBtn.classList.contains('hidden') ? 164 : 16;
+    const aw = Math.max(80, vw - izq - der), ah = Math.max(80, vh - 16 - 36);
+    const k = Math.min(aw / W, ah / H);
+    const w = W * k, h = H * k;
+    return { x: izq + (aw - w) / 2, y: 16 + (ah - h) / 2, w, h };
+  }
+
+  function updatePapel(){
+    const abierto = !papelSection.classList.contains('collapsed');
+    const esGris = basemapSelect.value === 'gris';
+    papelBotones.forEach(b => { b.disabled = !esGris; });
+    papelAviso.style.display = esGris ? 'none' : '';
+    papelMarco.parentNode.classList.toggle('visible', abierto && esGris);
+    if (!abierto || !esGris) return;
+    const c = papelCaja();
+    papelMarco.style.cssText = 'left:' + c.x + 'px;top:' + c.y + 'px;width:' + c.w + 'px;height:' + c.h + 'px';
+  }
+  papelCols.addEventListener('change', updatePapel);
+  papelAlto.addEventListener('input', updatePapel);
+  basemapSelect.addEventListener('change', updatePapel);
+  window.addEventListener('resize', updatePapel);
+
+  const scriptsCargados = {};
+  function cargarScript(url){
+    return scriptsCargados[url] || (scriptsCargados[url] = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = ok;
+      s.onerror = () => { delete scriptsCargados[url]; s.remove(); mal(new Error('no se pudo descargar ' + url)); };
+      document.head.appendChild(s);
+    }));
+  }
+
+  // Mercator normalizado (0 a 1), igual que las teselas
+  function aMercator(p){
+    return [(p[0] + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + p[1] * Math.PI / 360)) / Math.PI) / 2];
+  }
+
+  // Recorta una línea contra un rectángulo; devuelve los tramos que quedan adentro
+  function recortarLinea(pts, r){
+    const out = [];
+    let cur = null;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1];
+      let t0 = 0, t1 = 1, ok = true;
+      for (const [p, q] of [[-dx, a[0] - r[0]], [dx, r[2] - a[0]], [-dy, a[1] - r[1]], [dy, r[3] - a[1]]]) {
+        if (p === 0) { if (q < 0) ok = false; }
+        else if (p < 0) t0 = Math.max(t0, q / p);
+        else t1 = Math.min(t1, q / p);
+      }
+      if (!ok || t0 >= t1) { cur = null; continue; }
+      const pa = t0 === 0 ? a : [a[0] + dx * t0, a[1] + dy * t0];
+      const pb = t1 === 1 ? b : [a[0] + dx * t1, a[1] + dy * t1];
+      if (!cur || t0 > 0) { cur = [pa]; out.push(cur); }
+      cur.push(pb);
+      if (t1 < 1) cur = null;
+    }
+    return out;
+  }
+
+  // Une los tramos que quedaron cortados en el borde entre dos teselas
+  function unirTramos(tramos, z){
+    const n = Math.pow(2, z), tol = 6 / 4096, bordes = new Map();
+    tramos.forEach((t, i) => [0, 1].forEach(fin => {
+      const p = fin ? t[t.length - 1] : t[0];
+      [0, 1].forEach(eje => {
+        const v = p[eje] * n, e = Math.round(v);
+        if (Math.abs(v - e) > 1e-6) return;
+        const clave = eje + ':' + e;
+        if (!bordes.has(clave)) bordes.set(clave, []);
+        const vecino = fin ? t[t.length - 2] : t[1];
+        bordes.get(clave).push({ i, fin, pos: p[1 - eje] * n, lado: Math.sign(vecino[eje] * n - e) });
+      });
+    }));
+    const pareja = new Map();
+    bordes.forEach(lista => {
+      lista.sort((a, b) => a.pos - b.pos);
+      lista.forEach((a, ia) => {
+        const ka = a.i * 2 + a.fin;
+        if (pareja.has(ka)) return;
+        let mejor = null;
+        for (let j = ia + 1; j < lista.length && lista[j].pos - a.pos <= tol; j++) {
+          const b = lista[j];
+          if (b.i !== a.i && b.lado === -a.lado && !pareja.has(b.i * 2 + b.fin)) { mejor = b; break; }
+        }
+        if (mejor) { const kb = mejor.i * 2 + mejor.fin; pareja.set(ka, kb); pareja.set(kb, ka); }
+      });
+    });
+    const usado = new Set(), out = [];
+    const recorrer = (i, entra) => {
+      const linea = [];
+      while (!usado.has(i)) {
+        usado.add(i);
+        const pts = entra ? tramos[i].slice().reverse() : tramos[i];
+        linea.push(...(linea.length ? pts.slice(1) : pts));
+        const sig = pareja.get(i * 2 + (entra ? 0 : 1));
+        if (sig === undefined) break;
+        i = sig >> 1; entra = sig & 1;
+      }
+      out.push(linea);
+    };
+    tramos.forEach((t, i) => {
+      if (usado.has(i)) return;
+      if (!pareja.has(i * 2)) recorrer(i, 0);
+      else if (!pareja.has(i * 2 + 1)) recorrer(i, 1);
+    });
+    tramos.forEach((t, i) => { if (!usado.has(i)) recorrer(i, 0); });
+    return out;
+  }
+
+  // Parte un nombre largo en dos renglones parejos
+  function partirNombre(s){
+    if (s.length < 15 || !s.includes(' ')) return [s];
+    const pal = s.split(' ');
+    let mejor = null;
+    for (let i = 1; i < pal.length; i++) {
+      const par = [pal.slice(0, i).join(' '), pal.slice(i).join(' ')];
+      const largo = Math.max(par[0].length, par[1].length);
+      if (!mejor || largo < mejor.largo) mejor = { par, largo };
+    }
+    return mejor.par;
+  }
+
+  // Junta la geometría visible dentro del recuadro, ya en puntos de imprenta
+  function armarPapel(){
+    const { cols, alto, W, H } = papelMedidas();
+    const caja = papelCaja();
+    const s = W / caja.w;
+    const mundo = 512 * Math.pow(2, map.getZoom());
+    const centro = map.getCenter();
+    const [cx, cy] = aMercator([centro.lng, centro.lat]);
+    const ang = map.getBearing() * Math.PI / 180, cos = Math.cos(ang), sen = Math.sin(ang);
+    const lienzo = map.getCanvas();
+    const ox = lienzo.clientWidth / 2 - caja.x, oy = lienzo.clientHeight / 2 - caja.y;
+    const aPagina = m => {
+      const dx = (m[0] - cx) * mundo, dy = (m[1] - cy) * mundo;
+      return [(dx * cos + dy * sen + ox) * s, (-dx * sen + dy * cos + oy) * s];
+    };
+
+    const g = PAPEL_SANGRADO, E = 1000; // Clipper trabaja con enteros
+    const rect = [-g, -g, W + g, H + g];
+    const marco = [[rect[0], rect[1]], [rect[2], rect[1]], [rect[2], rect[3]], [rect[0], rect[3]]]
+      .map(p => ({ X: Math.round(p[0] * E), Y: Math.round(p[1] * E) }));
+    const C = ClipperLib;
+    const aEntero = (anillo, positivo) => {
+      const r = anillo.map(p => { const q = aPagina(aMercator(p)); return { X: Math.round(q[0] * E), Y: Math.round(q[1] * E) }; });
+      if (C.Clipper.Orientation(r) !== positivo) r.reverse();
+      return r;
+    };
+    const recortarAreas = anillos => {
+      if (!anillos.length) return [];
+      const c = new C.Clipper(), arbol = new C.PolyTree();
+      c.AddPaths(anillos, C.PolyType.ptSubject, true);
+      c.AddPath(marco, C.PolyType.ptClip, true);
+      c.Execute(C.ClipType.ctIntersection, arbol, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
+      return C.JS.PolyTreeToExPolygons(arbol)
+        .filter(e => Math.abs(C.Clipper.Area(e.outer)) > 0.02 * E * E)
+        .map(e => [e.outer, ...e.holes].map(r => r.map(p => [p.X / E, p.Y / E])));
+    };
+
+    const pad = g / s;
+    const zona = [[caja.x - pad, caja.y - pad], [caja.x + caja.w + pad, caja.y + caja.h + pad]];
+    const capas = [];
+    PAPEL_CAPAS.forEach(def => {
+      if (!map.getLayer(def.id)) return;
+      const feats = map.queryRenderedFeatures(zona, { layers: [def.id] });
+      if (!feats.length) return;
+      const items = [];
+
+      if (def.tipo === 'area') {
+        const juntos = [];
+        feats.forEach(f => {
+          const polis = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+          const t = f._vectorTileFeature;
+          polis.forEach(poli => {
+            const anillos = poli.map((r, i) => aEntero(r, i === 0));
+            // Los edificios quedan sueltos, salvo los que cruzan el borde de una tesela
+            const n = Math.pow(2, t._z);
+            const suelto = def.sueltos && poli[0].every(p => {
+              const m = aMercator(p);
+              return Math.floor(m[0] * n) === t._x && Math.floor(m[1] * n) === t._y;
+            });
+            if (suelto) items.push(...recortarAreas(anillos));
+            else juntos.push(...anillos);
+          });
+        });
+        items.push(...recortarAreas(juntos));
+      }
+
+      if (def.tipo === 'linea') {
+        const porAncho = new Map();
+        feats.forEach(f => {
+          const lineas = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [];
+          const t = f._vectorTileFeature, n = Math.pow(2, t._z);
+          const tesela = [t._x / n, t._y / n, (t._x + 1) / n, (t._y + 1) / n];
+          const ancho = def.ancho || +Math.max(def.min, f.layer.paint['line-width'] * s).toFixed(2);
+          if (!porAncho.has(ancho)) porAncho.set(ancho, { z: t._z, tramos: [] });
+          lineas.forEach(l => porAncho.get(ancho).tramos.push(...recortarLinea(l.map(aMercator), tesela)));
+        });
+        porAncho.forEach(({ z, tramos }, ancho) => {
+          const trazos = [];
+          unirTramos(tramos, z).forEach(l => recortarLinea(l.map(aPagina), rect).forEach(tr => {
+            const limpio = tr.filter((p, i) => i === 0 || i === tr.length - 1 || Math.hypot(p[0] - tr[i - 1][0], p[1] - tr[i - 1][1]) > 0.05);
+            trazos.push(limpio);
+          }));
+          if (trazos.length) items.push({ ancho, trazos });
+        });
+      }
+
+      if (def.tipo === 'texto') {
+        const vistos = new Set();
+        feats.forEach(f => {
+          if (f.geometry.type !== 'Point') return;
+          const pr = f.properties;
+          let nombre = pr['name:es'] || pr['name:latin'] || pr.name;
+          if (!nombre) return;
+          const [x, y] = aPagina(aMercator(f.geometry.coordinates));
+          const clave = nombre + Math.round(x) + ',' + Math.round(y);
+          if (vistos.has(clave) || x < 0 || y < 0 || x > W || y > H) return;
+          vistos.add(clave);
+          if (def.mayus) nombre = nombre.toUpperCase();
+          const renglones = partirNombre(nombre);
+          // Los nombres cerca del borde se corren para que entren completos
+          const mw = Math.max(...renglones.map(r => r.length)) * def.cuerpo * (def.mayus ? 0.36 : 0.3) + 4;
+          const mh = renglones.length * def.cuerpo * 0.55 + 3;
+          items.push({ x: Math.max(mw, Math.min(W - mw, x)), y: Math.max(mh, Math.min(H - mh, y)), renglones });
+        });
+      }
+
+      if (items.length) capas.push(Object.assign({ items }, def));
+    });
+
+    // Crédito obligatorio de los datos (en 1 columna va en dos renglones)
+    const credito = cols === 1
+      ? ['© OpenMapTiles. Datos de OpenStreetMap', '(openstreetmap.org/copyright)']
+      : ['© OpenMapTiles. Datos de OpenStreetMap (openstreetmap.org/copyright)'];
+    return { W, H, capas, credito, nombre: cols + 'colx' + alto + 'cm - Mapa' };
+  }
+
+  const n2 = v => +v.toFixed(2);
+
+  function papelSvg(d){
+    const color = (prop, id) => {
+      const c = PAPEL_COLORES[id];
+      return prop + ':' + c.rgb + ';' + prop + ':device-cmyk(' + c.cmyk.map(v => v / 100).join(' ') + ')';
+    };
+    const trazo = (pts, cerrar) => 'M' + pts.map(p => n2(p[0]) + ' ' + n2(p[1])).join('L') + (cerrar ? 'Z' : '');
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const W = n2(d.W), H = n2(d.H);
+    const o = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">',
+      '<clipPath id="recorte"><rect width="' + W + '" height="' + H + '"/></clipPath>',
+      '<g id="mapa" clip-path="url(#recorte)">',
+      '<rect id="tierra" x="' + -PAPEL_SANGRADO + '" y="' + -PAPEL_SANGRADO + '" width="' + n2(d.W + 2 * PAPEL_SANGRADO) + '" height="' + n2(d.H + 2 * PAPEL_SANGRADO) + '" style="' + color('fill', 'tierra') + '"/>'];
+    d.capas.filter(c => c.tipo !== 'texto').forEach(c => {
+      if (c.tipo === 'area') {
+        o.push('<g id="' + c.id + '" style="' + color('fill', c.color) + ';fill-rule:evenodd">');
+        c.items.forEach(p => o.push('<path d="' + p.map(r => trazo(r, true)).join('') + '"/>'));
+      } else {
+        o.push('<g id="' + c.id + '" style="fill:none;' + color('stroke', c.color) + ';stroke-linejoin:round;stroke-linecap:' + (c.guiones ? 'butt;stroke-dasharray:' + c.guiones.join(' ') : 'round') + '">');
+        c.items.forEach(({ ancho, trazos }) => trazos.forEach(t => o.push('<path stroke-width="' + ancho + '" d="' + trazo(t) + '"/>')));
+      }
+      o.push('</g>');
+    });
+    o.push('</g>');
+    d.capas.filter(c => c.tipo === 'texto').forEach(c => {
+      o.push('<g id="' + c.id + '" font-family="Chivo" font-size="' + c.cuerpo + '" text-anchor="middle" style="' + color('fill', c.color) + '">');
+      c.items.forEach(t => {
+        const y0 = t.y + c.cuerpo * 0.35 - (t.renglones.length - 1) * c.cuerpo * 0.55;
+        o.push('<text>' + t.renglones.map((r, i) => '<tspan x="' + n2(t.x) + '" y="' + n2(y0 + i * c.cuerpo * 1.1) + '">' + esc(r) + '</tspan>').join('') + '</text>');
+      });
+      o.push('</g>');
+    });
+    o.push('<g id="credito" font-family="Chivo" font-size="5" style="' + color('fill', 'texto') + '">');
+    d.credito.forEach((r, i) => o.push('<text x="4" y="' + n2(d.H - 4 - (d.credito.length - 1 - i) * 6) + '">' + esc(r) + '</text>'));
+    o.push('</g>', '</svg>', '');
+    return new Blob([o.join('\n')], { type: 'image/svg+xml' });
+  }
+
+  let chivoBase64 = null;
+  async function papelPdf(d){
+    await cargarScript(JSPDF_URL);
+    if (!chivoBase64) {
+      const r = await fetch(CHIVO_URL);
+      if (!r.ok) throw new Error('no se pudo descargar la tipografía Chivo');
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      chivoBase64 = btoa(bin);
+    }
+    const doc = new jspdf.jsPDF({ unit: 'pt', format: [d.W, d.H], orientation: d.W > d.H ? 'landscape' : 'portrait', putOnlyUsedFonts: true, compress: true });
+    doc.addFileToVFS('Chivo-Regular.ttf', chivoBase64);
+    doc.addFont('Chivo-Regular.ttf', 'Chivo', 'normal');
+    doc.setFont('Chivo', 'normal');
+    const op = (id, letra) => PAPEL_COLORES[id].cmyk.map(v => v / 100).join(' ') + ' ' + letra;
+    const trazo = (pts, cerrar) => pts.map((p, i) => n2(p[0]) + ' ' + n2(d.H - p[1]) + (i ? ' l' : ' m')).join('\n') + (cerrar ? '\nh' : '');
+    const g = PAPEL_SANGRADO;
+    const o = ['q', '0 0 ' + n2(d.W) + ' ' + n2(d.H) + ' re W n', op('tierra', 'k'),
+      -g + ' ' + -g + ' ' + n2(d.W + 2 * g) + ' ' + n2(d.H + 2 * g) + ' re f'];
+    d.capas.filter(c => c.tipo !== 'texto').forEach(c => {
+      if (c.tipo === 'area') {
+        o.push(op(c.color, 'k'));
+        c.items.forEach(p => o.push(p.map(r => trazo(r, true)).join('\n'), 'f*'));
+      } else {
+        o.push(op(c.color, 'K'), '1 j', c.guiones ? '0 J [' + c.guiones.join(' ') + '] 0 d' : '1 J [] 0 d');
+        c.items.forEach(({ ancho, trazos }) => { o.push(ancho + ' w'); trazos.forEach(t => o.push(trazo(t), 'S')); });
+      }
+    });
+    o.push('Q');
+    doc.internal.write(o.join('\n'));
+    const escribir = (id, cuerpo, renglones, x, y, align) => {
+      doc.setFontSize(cuerpo);
+      doc.setTextColor(...PAPEL_COLORES[id].cmyk.map(v => v / 100));
+      renglones.forEach((r, i) => doc.text(r, x, y + i * cuerpo * 1.1, { align }));
+    };
+    d.capas.filter(c => c.tipo === 'texto').forEach(c => c.items.forEach(t =>
+      escribir(c.color, c.cuerpo, t.renglones, t.x, t.y + c.cuerpo * 0.35 - (t.renglones.length - 1) * c.cuerpo * 0.55, 'center')));
+    escribir('texto', 5, d.credito, 4, d.H - 4 - (d.credito.length - 1) * 5.5, 'left');
+    return doc.output('blob');
+  }
+
+  async function exportarPapel(formato){
+    if (map.getPitch() > 0.5) {
+      showPaperToast('El mapa está inclinado: enderezalo con la flecha de abajo a la izquierda', true);
+      return;
+    }
+    papelBotones.forEach(b => { b.disabled = true; });
+    showPaperToast('Armando el ' + formato.toUpperCase() + '…');
+    try {
+      await cargarScript(CLIPPER_URL);
+      if (!map.areTilesLoaded()) await new Promise(ok => { map.once('idle', ok); map.triggerRepaint(); });
+      await new Promise(ok => setTimeout(ok, 30)); // deja pintar el aviso
+      const d = armarPapel();
+      const blob = formato === 'pdf' ? await papelPdf(d) : papelSvg(d);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = d.nombre + '.' + formato;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      showPaperToast(formato.toUpperCase() + ' descargado');
+    } catch (err) {
+      console.error('Error al exportar para papel:', err);
+      showPaperToast('No se pudo exportar: ' + err.message, true);
+    } finally {
+      updatePapel();
+    }
+  }
+  papelBotones[0].addEventListener('click', () => exportarPapel('pdf'));
+  papelBotones[1].addEventListener('click', () => exportarPapel('svg'));
+
+  const paperToast = document.getElementById('paper-toast');
+  let paperToastTimer = null;
+  function showPaperToast(msg, isErr){
+    paperToast.textContent = msg;
+    paperToast.classList.toggle('err', !!isErr);
+    paperToast.classList.add('visible');
+    clearTimeout(paperToastTimer);
+    paperToastTimer = setTimeout(() => paperToast.classList.remove('visible'), isErr ? 5000 : 2200);
+  }
+  updatePapel();
 </script>
 
 </body>
